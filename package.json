@@ -5,10 +5,10 @@
   "description": "Responsive FABS homepage built with HTML, SCSS and vanilla JavaScript.",
   "scripts": {
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').mkdirSync('dist',{recursive:true})\"",
-    "build:css": "sass scss/main.scss dist/styles.css --style=compressed --no-source-map",
+    "build:css": "node node_modules/sass/sass.js scss/main.scss dist/styles.css --style=compressed --no-source-map",
     "build:static": "node scripts/copy-static.mjs",
     "build": "npm run clean && npm run build:css && npm run build:static",
-    "dev": "sass scss/main.scss dist/styles.css --watch --style=expanded"
+    "dev": "node node_modules/sass/sass.js scss/main.scss dist/styles.css --watch --style=expanded"
   },
   "devDependencies": {
     "sass": "^1.94.2"

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 860" role="img" aria-labelledby="title desc">
+  <title id="title">Profile image placeholder</title>
+  <desc id="desc">A neutral head and shoulders silhouette with a subtle leaf motif.</desc>
+  <rect width="720" height="860" fill="#edf1e8"/>
+  <circle cx="590" cy="126" r="180" fill="#dce7d3"/>
+  <path d="M0 662c152-92 304-106 455-43 93 39 181 42 265 9v232H0Z" fill="#d4dfca"/>
+  <path d="M84 170c86-75 173-100 260-74-50 22-91 57-122 105-47 11-93 1-138-31Z" fill="#d7aa47" opacity=".32"/>
+  <circle cx="360" cy="314" r="132" fill="#809875"/>
+  <path d="M134 796c7-184 93-294 226-294s219 110 226 294H134Z" fill="#496b43"/>
+  <path d="M317 607c-41 29-76 68-103 116M403 607c42 29 77 68 103 116" fill="none" stroke="#68835f" stroke-width="24" stroke-linecap="round"/>
+  <path d="M560 534c34-44 69-55 105-32-13 44-49 62-105 53-4 41-20 76-46 105" fill="none" stroke="#91aa57" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M557 555c-37-20-50-51-40-92 43 2 65 29 66 79" fill="#a8bd68"/>
+</svg>

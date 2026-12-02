@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 980" role="img" aria-labelledby="title desc">
+  <title id="title">Director profile image placeholder</title>
+  <desc id="desc">A neutral head and shoulders silhouette in a warm editorial frame.</desc>
+  <rect width="900" height="980" fill="#f4eee0"/>
+  <path d="M0 0h900v238C746 177 604 161 474 190 289 232 131 204 0 106Z" fill="#dfe8d8"/>
+  <circle cx="704" cy="196" r="84" fill="#d7aa47" opacity=".62"/>
+  <circle cx="450" cy="402" r="156" fill="#7b9171"/>
+  <path d="M166 952c10-226 118-363 284-363s274 137 284 363H166Z" fill="#315b2d"/>
+  <path d="M0 831c102-36 206-42 311-17 140 34 278 23 414-31 60-24 118-35 175-34v231H0Z" fill="#1c4b16" opacity=".12"/>
+  <path d="M740 635c36-55 77-73 123-54-8 55-48 84-120 86-7 45-25 86-54 121" fill="none" stroke="#89a255" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M745 663c-42-19-62-51-60-96 48-5 78 23 91 84" fill="#a4ba62"/>
+</svg>

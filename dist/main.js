@@ -58,6 +58,32 @@ tabs.forEach((tab, index) => {
 });
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const heroMessages = [...document.querySelectorAll('.hero__image-message')];
+
+if (heroMessages.length > 1 && !prefersReducedMotion) {
+  const transitionTime = 600;
+  const readableTime = 4000;
+  let activeMessage = Math.max(0, heroMessages.findIndex((message) => message.classList.contains('is-active')));
+
+  const advanceHeroMessage = () => {
+    const outgoingMessage = heroMessages[activeMessage];
+    const nextMessage = (activeMessage + 1) % heroMessages.length;
+    const incomingMessage = heroMessages[nextMessage];
+
+    outgoingMessage.classList.remove('is-active');
+    outgoingMessage.classList.add('is-leaving');
+    incomingMessage.classList.remove('is-leaving');
+    incomingMessage.classList.add('is-active');
+    activeMessage = nextMessage;
+
+    window.setTimeout(() => outgoingMessage.classList.remove('is-leaving'), transitionTime);
+    window.setTimeout(advanceHeroMessage, readableTime + transitionTime);
+  };
+
+  window.setTimeout(advanceHeroMessage, readableTime + transitionTime);
+}
+
 if (!prefersReducedMotion && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

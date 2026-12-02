@@ -17,7 +17,7 @@
 
   <header class="site-header" data-header>
     <a class="brand" href="#top" aria-label="FABS home">
-      <span>FABS</span><i aria-hidden="true"></i>
+      <img class="brand__logo" src="assets/fabs-primary-logo.png" alt="FABS — Food &amp; Agri Business School" width="1940" height="800">
     </a>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle>
@@ -39,53 +39,47 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__wash" aria-hidden="true"></div>
-      <svg class="hero__orbit" viewBox="0 0 1600 820" preserveAspectRatio="none" aria-hidden="true">
-        <path class="orbit-path" d="M206,30 C520,48 716,142 617,283 C518,425 314,440 336,587 C358,734 702,685 919,722 C1120,756 1320,696 1548,620"/>
-        <circle cx="206" cy="30" r="6"/>
-        <circle cx="336" cy="587" r="7"/>
-        <circle cx="919" cy="722" r="7"/>
-        <circle cx="1320" cy="696" r="7"/>
-      </svg>
 
       <div class="hero__copy reveal">
-        <p class="eyebrow">Food &amp; Agri Business School · Hyderabad</p>
         <h1 id="hero-title">Built for business.<br><span>Ready for change.</span></h1>
-        <p class="hero__lede">A future-facing management education shaped by industry, sustainability and real-world practice.</p>
-        <a class="text-link" href="#academics">Explore the programmes</a>
+        <p class="hero__lede">A future-facing PGDM shaped by industry, technology and real-world practice.</p>
+        <a class="hero__cta" href="#academics">Explore the programme</a>
       </div>
 
       <div class="hero__visual reveal">
         <div class="hero__arc" aria-hidden="true"></div>
         <figure class="hero__photo">
-          <img src="assets/fabs-students-collaborating.png" alt="Three postgraduate students discussing a project together in a sunlit campus learning space" width="1792" height="1024">
+          <img src="assets/fabs-students-agri-business.png" alt="Three postgraduate students discussing an agriculture value-chain project in a sunlit campus learning space overlooking research greenhouses" width="1792" height="1024">
         </figure>
+        <div class="hero__image-note">
+          <div class="hero__image-message is-active">
+            <span>Food systems · Business leadership</span>
+            <strong>From field insight to market impact.</strong>
+          </div>
+          <div class="hero__image-message">
+            <span>Applied learning · Industry exposure</span>
+            <strong>Learn where business decisions happen.</strong>
+          </div>
+          <div class="hero__image-message">
+            <span>Purpose-led management</span>
+            <strong>Lead growth across food and agriculture.</strong>
+          </div>
+        </div>
       </div>
 
-      <div class="hero__fact hero__fact--one">
-        <b>Admissions 2026–28</b>
-        <span>18th PGDM-ABM batch</span>
-      </div>
-      <div class="hero__fact hero__fact--two">
-        <b>2-year</b>
-        <span>full-time programmes</span>
-      </div>
-      <div class="hero__fact hero__fact--three">
-        <b>17 years</b>
-        <span>of sector-focused learning</span>
+      <div class="hero__facts" aria-label="Programme highlights">
+        <div class="hero__fact"><b>Admissions 2026–28</b></div>
+        <div class="hero__fact"><b>2-year full-time PGDM</b></div>
+        <div class="hero__fact"><b>7 specialisations</b></div>
+        <div class="hero__fact"><b>3-month internship</b></div>
       </div>
     </section>
 
-    <section class="pathways section" id="about" aria-labelledby="pathways-title">
+    <section class="pathways section" id="approach" aria-labelledby="pathways-title">
       <div class="section-heading reveal">
         <p class="eyebrow">The FABS approach</p>
         <h2 id="pathways-title">Learning<br>pathways</h2>
         <p>Management fundamentals meet sector knowledge, field immersion and purposeful leadership.</p>
-      </div>
-
-      <div class="pathways__line" aria-hidden="true">
-        <svg viewBox="0 0 1000 260" preserveAspectRatio="none">
-          <path d="M12,90 C245,122 267,224 493,197 C710,171 764,77 988,95"/>
-        </svg>
       </div>
 
       <article class="pathway pathway--one reveal">
@@ -95,7 +89,7 @@
       </article>
       <article class="pathway pathway--two reveal">
         <span>02</span>
-        <h3>Sector intelligence</h3>
+        <h3>Applied intelligence</h3>
         <p>Understand food systems, agribusiness, collectives and the forces reshaping them.</p>
       </article>
       <article class="pathway pathway--three reveal">
@@ -105,8 +99,7 @@
       </article>
     </section>
 
-    <section class="intro section" aria-labelledby="intro-title">
-      <div class="intro__marker" aria-hidden="true">17</div>
+    <section class="intro section" id="about" aria-labelledby="intro-title">
       <div class="intro__copy reveal">
         <p class="eyebrow">About FABS</p>
         <h2 id="intro-title">Where management meets the real economy.</h2>
@@ -115,6 +108,26 @@
         <p>FABS develops professionals for food, agriculture and allied businesses—sectors where commercial decisions, technology, communities and sustainability are deeply connected.</p>
         <p>Learning extends beyond the classroom through industry interaction, field immersion, live assignments and applied projects designed around contemporary sector challenges.</p>
       </div>
+    </section>
+
+    <section class="campus-story section" id="campus" aria-labelledby="campus-story-title">
+      <div class="campus-story__copy reveal">
+        <p class="eyebrow">The FABS environment</p>
+        <h2 id="campus-story-title">A campus designed for ideas to take root.</h2>
+        <p>Learning at FABS connects management thinking with the living systems behind food and agriculture—through focused classrooms, field exposure and spaces made for collaboration.</p>
+        <div class="campus-story__markers" aria-label="Campus learning environment">
+          <span>Residential learning</span>
+          <span>Field connection</span>
+          <span>Industry exchange</span>
+        </div>
+      </div>
+      <figure class="campus-story__visual reveal">
+        <img src="assets/fabs-campus-building.png" alt="Illustrative view of a modern food and agriculture business school campus with learning spaces, crop beds and a greenhouse" width="1536" height="1024" loading="lazy">
+        <figcaption>
+          <small>Illustrative campus visual</small>
+          <strong>Business education, grounded in the sector it serves.</strong>
+        </figcaption>
+      </figure>
     </section>
 
     <section class="programmes section" id="academics" aria-labelledby="programmes-title">
@@ -188,7 +201,76 @@
       </div>
     </section>
 
-    <section class="experience section" id="faculty" aria-labelledby="experience-title">
+    <section class="director section" aria-labelledby="director-title">
+      <div class="director__portrait reveal">
+        <img src="assets/director-placeholder.svg" alt="Placeholder for the director's profile photograph" width="900" height="980" loading="lazy">
+        <span>Profile image to be updated</span>
+      </div>
+      <div class="director__message reveal">
+        <p class="eyebrow">Message from the Director</p>
+        <h2 id="director-title">Preparing leaders for businesses that begin with the land.</h2>
+        <blockquote>“Food and agriculture need managers who can connect commercial clarity with a deep understanding of people, resources and responsible growth.”</blockquote>
+        <p>At FABS, students learn to examine the full system—from production and supply chains to markets, technology and enterprise leadership. The aim is to develop thoughtful professionals who can create value while responding to real sector challenges.</p>
+        <div class="director__identity">
+          <strong>Director profile to be confirmed</strong>
+          <span>Food &amp; Agri Business School</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="people people--leadership section" aria-labelledby="leadership-title">
+      <div class="people__heading reveal">
+        <p class="eyebrow">Institutional leadership</p>
+        <h2 id="leadership-title">Guiding FABS with sector perspective.</h2>
+        <p>Leadership profiles and final biographies will be added after institutional confirmation.</p>
+      </div>
+      <div class="people__grid">
+        <article class="person-card reveal">
+          <img src="assets/profile-placeholder.svg" alt="Placeholder profile image" width="720" height="860" loading="lazy">
+          <div><small>Profile placeholder</small><h3>Name to be confirmed</h3><p class="person-card__role">Institutional strategy</p><p>Supports the school’s long-term direction, partnerships and academic purpose.</p></div>
+        </article>
+        <article class="person-card reveal">
+          <img src="assets/profile-placeholder.svg" alt="Placeholder profile image" width="720" height="860" loading="lazy">
+          <div><small>Profile placeholder</small><h3>Name to be confirmed</h3><p class="person-card__role">Academic governance</p><p>Helps align curriculum, learning quality and student outcomes.</p></div>
+        </article>
+        <article class="person-card reveal">
+          <img src="assets/profile-placeholder.svg" alt="Placeholder profile image" width="720" height="860" loading="lazy">
+          <div><small>Profile placeholder</small><h3>Name to be confirmed</h3><p class="person-card__role">Industry partnerships</p><p>Builds connections across food, agriculture and allied enterprises.</p></div>
+        </article>
+        <article class="person-card reveal">
+          <img src="assets/profile-placeholder.svg" alt="Placeholder profile image" width="720" height="860" loading="lazy">
+          <div><small>Profile placeholder</small><h3>Name to be confirmed</h3><p class="person-card__role">Enterprise engagement</p><p>Advances applied learning through sector interaction and field exposure.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="people people--faculty section" id="faculty" aria-labelledby="faculty-title">
+      <div class="people__heading reveal">
+        <p class="eyebrow">Faculty at FABS</p>
+        <h2 id="faculty-title">Teaching shaped by practice.</h2>
+        <p>Faculty names, photographs and detailed biographies shown here are intentionally reserved for verified institutional content.</p>
+      </div>
+      <div class="people__grid">
+        <article class="person-card reveal">
+          <img src="assets/profile-placeholder.svg" alt="Placeholder profile image" width="720" height="860" loading="lazy">
+          <div><small>Faculty profile placeholder</small><h3>Name to be confirmed</h3><p class="person-card__role">Agri business &amp; value chains</p><p>Teaching and research focus to be confirmed by FABS.</p></div>
+        </article>
+        <article class="person-card reveal">
+          <img src="assets/profile-placeholder.svg" alt="Placeholder profile image" width="720" height="860" loading="lazy">
+          <div><small>Faculty profile placeholder</small><h3>Name to be confirmed</h3><p class="person-card__role">Marketing &amp; consumer insight</p><p>Teaching and research focus to be confirmed by FABS.</p></div>
+        </article>
+        <article class="person-card reveal">
+          <img src="assets/profile-placeholder.svg" alt="Placeholder profile image" width="720" height="860" loading="lazy">
+          <div><small>Faculty profile placeholder</small><h3>Name to be confirmed</h3><p class="person-card__role">Finance &amp; enterprise</p><p>Teaching and research focus to be confirmed by FABS.</p></div>
+        </article>
+        <article class="person-card reveal">
+          <img src="assets/profile-placeholder.svg" alt="Placeholder profile image" width="720" height="860" loading="lazy">
+          <div><small>Faculty profile placeholder</small><h3>Name to be confirmed</h3><p class="person-card__role">Operations &amp; sustainability</p><p>Teaching and research focus to be confirmed by FABS.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience section" id="learning-experience" aria-labelledby="experience-title">
       <div class="experience__heading reveal">
         <p class="eyebrow">How learning happens</p>
         <h2 id="experience-title">Theory is only the starting point.</h2>
@@ -212,7 +294,32 @@
       </div>
     </section>
 
-    <section class="campus section" id="campus" aria-labelledby="campus-title">
+    <section class="events-media section" aria-labelledby="events-title">
+      <div class="events-panel reveal">
+        <div class="events-panel__heading">
+          <p class="eyebrow">Upcoming events</p>
+          <h2 id="events-title">Meet the FABS community.</h2>
+          <span>Sample schedule · dates to be confirmed</span>
+        </div>
+        <ol class="event-list">
+          <li><time datetime="2026">Date to be announced</time><div><h3>Agri-business Industry Dialogue</h3><p>Perspectives from practitioners across the food and agriculture value chain.</p></div></li>
+          <li><time datetime="2026">Date to be announced</time><div><h3>FPO &amp; Market Linkages Workshop</h3><p>An applied session on collectives, markets and enterprise growth.</p></div></li>
+          <li><time datetime="2026">Schedule coming soon</time><div><h3>Admissions Interaction 2026–28</h3><p>Explore the programme, learning model and student experience.</p></div></li>
+        </ol>
+      </div>
+      <div class="video-panel reveal">
+        <div class="video-panel__heading">
+          <div><p class="eyebrow">Inside FABS</p><h2>Learning beyond the classroom.</h2></div>
+          <a class="text-link" href="https://www.youtube.com/watch?v=b1OgVGbixRw" target="_blank" rel="noopener">Watch on YouTube</a>
+        </div>
+        <div class="video-panel__frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/b1OgVGbixRw" title="Management Internship Experience at FABS" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <p>Management Internship Experience · PGDM–ABM</p>
+      </div>
+    </section>
+
+    <section class="campus section" id="campus-life" aria-labelledby="campus-title">
       <div class="campus__curve" aria-hidden="true"></div>
       <div class="campus__copy reveal">
         <p class="eyebrow">The Hyderabad advantage</p>
@@ -234,7 +341,7 @@
         <p>Applications are open for the PGDM–ABM 18th batch and the MBA in Sustainable Collectives Management.</p>
       </div>
       <div class="admissions__actions reveal">
-        <a class="button" href="https://tinyurl.com/" target="_blank" rel="noopener">Start an application</a>
+        <a class="button" href="https://www.sgih.ac.in/top-abm-college/" target="_blank" rel="noopener">Start an application</a>
         <a class="text-link" href="mailto:admissions@sgih.ac.in">Ask a question</a>
       </div>
     </section>
@@ -242,8 +349,10 @@
 
   <footer class="site-footer" id="contact">
     <div class="site-footer__brand">
-      <a class="brand brand--light" href="#top"><span>FABS</span><i aria-hidden="true"></i></a>
-      <p>Food &amp; Agri Business School<br>Sagar Group of Institutions</p>
+      <a class="brand brand--footer" href="#top" aria-label="FABS home">
+        <img class="brand__logo" src="assets/fabs-primary-logo.png" alt="FABS — Food &amp; Agri Business School" width="1940" height="800">
+      </a>
+      <p>Sagar Group of Institutions</p>
     </div>
     <div>
       <h2>Visit</h2>

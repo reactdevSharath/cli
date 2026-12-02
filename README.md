@@ -30,3 +30,4 @@ Programme facts and contact information were adapted and rewritten from:
 - https://www.bsm.edu.in/pgdm-programme/
 
 The hero photograph was generated specifically for this project. No third-party site imagery is included.
+

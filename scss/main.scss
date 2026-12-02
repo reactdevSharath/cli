@@ -146,35 +146,19 @@ h4 {
 .brand {
   justify-self: start;
   display: inline-flex;
-  align-items: flex-end;
-  gap: .38rem;
-  color: $forest;
-  font-family: "Manrope", system-ui, sans-serif;
-  font-size: clamp(1.65rem, 2.6vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -.07em;
-  line-height: 1;
+  align-items: center;
+  line-height: 0;
 
-  i {
-    width: .48em;
-    aspect-ratio: 1;
-    background: $mineral;
-  }
-
-  &--light {
-    color: $white;
-
-    i { background: $clay; }
+  &__logo {
+    display: block;
+    width: auto;
+    height: clamp(2.75rem, 3.2vw, 3.25rem);
+    object-fit: contain;
   }
 }
 
 .site-header .brand::after {
-  content: "";
-  width: .3em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: $clay;
-  transform: translateY(-.08em);
+  display: none;
 }
 
 .primary-nav {
@@ -898,7 +882,15 @@ h4 {
   }
 
   &__brand p {
-    margin-top: 1.7rem;
+    margin-top: 1.25rem;
+  }
+
+  .brand--footer {
+    padding: .7rem .85rem;
+    border-radius: .65rem;
+    background: #f7faf4;
+
+    .brand__logo { height: 4rem; }
   }
 
   &__meta {
@@ -2846,6 +2838,21 @@ h4 {
 .site-header:not(.is-scrolled),
 .site-header.is-scrolled {
   background: #ffffff;
+}
+
+@media (min-width: 901px) {
+  .site-header,
+  .site-header:not(.is-scrolled),
+  .site-header.is-scrolled {
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: .72rem max(2rem, calc((100vw - #{$max-width}) / 2));
+    border: 0;
+    border-bottom: 1px solid rgba($forest, .2);
+    border-radius: 0;
+    box-shadow: 0 .35rem 1.4rem rgba($forest, .035);
+  }
 }
 
 .hero {

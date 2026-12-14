@@ -397,12 +397,14 @@ footer{padding-top:40px}
 .industry-globe__orbit--two{transform:rotate(24deg)}
 .industry-globe__equator{position:absolute;left:-5%;right:-5%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#1c4b1645,transparent);transform:rotate(-9deg)}
 .industry-globe__rotor{position:absolute;inset:0;transform-style:preserve-3d}
-.industry-globe__logo{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:94px;height:54px;padding:3px;border:1px solid #ffffffc9;border-radius:999px;background:#ffffffef;box-shadow:0 5px 13px #16391522;cursor:pointer;will-change:transform,opacity;transition:border-color .2s ease,box-shadow .2s ease}
+.industry-globe__logo{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:94px;height:54px;padding:3px;border:1px solid #ffffffc9;border-radius:999px;background:#ffffffef;box-shadow:0 5px 13px #16391522;cursor:default;pointer-events:none;will-change:transform,opacity}
 .industry-globe__logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:999px;pointer-events:none}
-.industry-globe__logo:hover,.industry-globe__logo:focus-visible,.industry-globe__logo.is-selected{z-index:40!important;border-color:#fc790d;box-shadow:0 0 0 3px #fc790d35,0 8px 18px #16391530;outline:none}
 .industry-globe__hint{position:absolute;right:3%;bottom:52px;color:#5d765d;font-size:.76rem;font-weight:700}
 .industry-globe__hint span{display:inline-block;margin-left:5px;color:#fc790d;font-size:1rem;animation:globe-hint 1.7s ease-in-out infinite alternate}
-.industry-globe__selected{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(94%,440px);padding:9px 14px;border:1px solid #d7e5d3;border-radius:999px;background:#ffffffc9;color:#34563a;text-align:center;font-size:.78rem;backdrop-filter:blur(8px)}
+.industry-globe__selected{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:8px;width:min(94%,440px);min-height:40px;padding:8px 14px;border:1px solid #d7e5d3;border-radius:999px;background:#ffffffc9;color:#59725b;text-align:center;font-size:.74rem;backdrop-filter:blur(8px)}
+.industry-globe__ticker{display:inline-block;min-width:100px;color:#1c4b16;font-size:.86rem}
+.industry-globe__ticker.is-changing{animation:globe-ticker-in .38s ease both}
+@keyframes globe-ticker-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes globe-hint{to{transform:translateX(5px)}}
 @media(max-width:800px){.industry-evidence{min-height:400px}.industry-globe{height:430px}.industry-globe__sphere{top:46%;width:min(330px,75vw);height:min(330px,75vw)}.industry-globe__logo{width:82px;height:48px}.industry-globe__hint{right:4%;bottom:47px}}
 @media(max-width:500px){.industry-evidence{min-height:345px}.industry-globe{height:370px}.industry-globe__sphere{width:min(275px,76vw);height:min(275px,76vw)}.industry-globe__logo{width:70px;height:42px;padding:2px}.industry-globe__selected{font-size:.7rem;padding:8px 11px}.industry-globe__hint{bottom:47px;font-size:.68rem}}
@@ -420,6 +422,5 @@ footer{padding-top:40px}
 /* Show the recruiter marks themselves; transparent crops remove the source-sheet white tiles. */
 .industry-globe__logo{width:94px;height:54px;padding:2px;border:1px solid transparent;border-radius:4px;background:transparent;box-shadow:none}
 .industry-globe__logo img{object-fit:contain;filter:drop-shadow(0 1px 1px #ffffffb8) drop-shadow(0 1px 1px #173b202e) saturate(1.08)}
-.industry-globe__logo:hover,.industry-globe__logo:focus-visible,.industry-globe__logo.is-selected{background:#ffffffd9;border-color:#fc790d;box-shadow:0 0 0 2px #fc790d30,0 5px 12px #16391522}
 @media(max-width:800px){.industry-globe__logo{width:82px;height:48px}}
 @media(max-width:500px){.industry-globe__logo{width:70px;height:42px}}

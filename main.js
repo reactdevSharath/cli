@@ -32,7 +32,7 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 const industryGlobe = document.querySelector('.industry-globe');
 if (industryGlobe) {
   const logoRotor = industryGlobe.querySelector('.industry-globe__rotor');
-  const selectedLabel = industryGlobe.querySelector('.industry-globe__selected');
+  const ticker = industryGlobe.querySelector('.industry-globe__ticker');
   const recruiterLogos = [
     ['Bayer','bayer'],['Syngenta','syngenta'],['Pioneer','pioneer'],['UPL','upl'],['Rallis India','rallis'],
     ['Corteva','corteva'],['Dhanuka','dhanuka'],['Advanta','advanta'],['Prabhat Seeds','prabhat-seeds'],
@@ -41,27 +41,29 @@ if (industryGlobe) {
     ['ICRISAT','icrisat'],['ADM','adm'],['Rijk Zwaan','rijk-zwaan'],['Cargill','cargill'],['WayCool','waycool'],
     ['BigBasket','bigbasket'],['Ninjacart','ninjacart'],['Dunzo','dunzo'],['Fraazo','fraazo'],['BASF','basf'],['Axis Bank','axis-bank']
   ];
-  const buttons = recruiterLogos.map(([name, file], index) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'industry-globe__logo';
-    button.setAttribute('aria-label', name);
-    button.title = name;
+  const marks = recruiterLogos.map(([name, file], index) => {
+    const mark = document.createElement('span');
+    mark.className = 'industry-globe__logo';
+    mark.setAttribute('aria-hidden', 'true');
     const image = document.createElement('img');
     image.src = `assets/recruiter-logos/${file}.png`;
     image.alt = '';
     image.loading = 'lazy';
-    button.append(image);
+    mark.append(image);
     const vertical = 1 - 2 * (index + .5) / recruiterLogos.length;
-    button.dataset.lat = String(Math.asin(vertical));
-    button.dataset.lon = String(index * 2.399963229728653);
-    button.addEventListener('click', () => {
-      buttons.forEach(item => item.classList.toggle('is-selected', item === button));
-      selectedLabel.textContent = `${name} · Industry connection`;
-    });
-    logoRotor.append(button);
-    return button;
+    mark.dataset.lat = String(Math.asin(vertical));
+    mark.dataset.lon = String(index * 2.399963229728653);
+    logoRotor.append(mark);
+    return mark;
   });
+  let tickerIndex = 0;
+  setInterval(() => {
+    ticker.classList.remove('is-changing');
+    void ticker.offsetWidth;
+    tickerIndex = (tickerIndex + 1) % recruiterLogos.length;
+    ticker.textContent = recruiterLogos[tickerIndex][0];
+    ticker.classList.add('is-changing');
+  }, 2400);
   let longitude = 0;
   let tilt = -.12;
   let dragging = false;
@@ -77,8 +79,8 @@ if (industryGlobe) {
     previousFrame = now;
     const cosYaw = Math.cos(longitude), sinYaw = Math.sin(longitude);
     const cosTilt = Math.cos(tilt), sinTilt = Math.sin(tilt);
-    buttons.forEach(button => {
-      const lat = Number(button.dataset.lat), lon = Number(button.dataset.lon);
+    marks.forEach(mark => {
+      const lat = Number(mark.dataset.lat), lon = Number(mark.dataset.lon);
       const x = radius * Math.cos(lat) * Math.sin(lon);
       const y = radius * Math.sin(lat);
       const z = radius * Math.cos(lat) * Math.cos(lon);
@@ -89,19 +91,17 @@ if (industryGlobe) {
       const front = (depth / radius + 1) / 2;
       const targetScale = .66 + front * .38;
       const targetOpacity = .58 + .42 * Math.pow(front, 1.1);
-      button._smoothScale = (button._smoothScale ?? targetScale) + (targetScale - (button._smoothScale ?? targetScale)) * smooth;
-      button._smoothOpacity = (button._smoothOpacity ?? targetOpacity) + (targetOpacity - (button._smoothOpacity ?? targetOpacity)) * smooth;
-      const scale = button._smoothScale;
-      button.style.transform = `translate(-50%,-50%) translate3d(${turnedX}px,${screenY}px,${depth}px) scale(${scale})`;
-      button.style.opacity = String(button._smoothOpacity);
-      button.style.zIndex = String(Math.round(front * 30));
-      button.style.pointerEvents = front > .18 ? 'auto' : 'none';
+      mark._smoothScale = (mark._smoothScale ?? targetScale) + (targetScale - (mark._smoothScale ?? targetScale)) * smooth;
+      mark._smoothOpacity = (mark._smoothOpacity ?? targetOpacity) + (targetOpacity - (mark._smoothOpacity ?? targetOpacity)) * smooth;
+      const scale = mark._smoothScale;
+      mark.style.transform = `translate(-50%,-50%) translate3d(${turnedX}px,${screenY}px,${depth}px) scale(${scale})`;
+      mark.style.opacity = String(mark._smoothOpacity);
+      mark.style.zIndex = String(Math.round(front * 30));
     });
     requestAnimationFrame(renderGlobe);
   };
   requestAnimationFrame(renderGlobe);
   industryGlobe.addEventListener('pointerdown', event => {
-    if (event.target.closest('.industry-globe__logo')) return;
     dragging = true;
     lastX = event.clientX;
     lastY = event.clientY;

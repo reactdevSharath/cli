@@ -1,8 +1,0 @@
-node_modules/
-.openai/
-.chrome-*/
-.curve-check-*/
-/*.png
-/*.jpg
-npm-debug.log*
-.DS_Store

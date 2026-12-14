@@ -28,6 +28,75 @@ function play() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion
 document.querySelector('.hero .previous').addEventListener('click', () => { showSlide(active-1); play(); }); document.querySelector('.hero .next').addEventListener('click', () => { showSlide(active+1); play(); }); thumbs.forEach((button,i) => button.addEventListener('click', () => { showSlide(i); play(); })); dots.forEach((button,i) => button.addEventListener('click', () => { showSlide(i); play(); })); document.querySelector('.hero').addEventListener('mouseenter', () => clearInterval(timer)); document.querySelector('.hero').addEventListener('mouseleave', play); document.querySelector('.hero').addEventListener('focusin', () => clearInterval(timer)); document.querySelector('.hero').addEventListener('focusout', event => { if (!event.currentTarget.contains(event.relatedTarget)) play(); }); document.addEventListener('visibilitychange', play); play();
 document.querySelector('#year').textContent = new Date().getFullYear();
 
+// Faculty profiles carousel with responsive page dots and looping arrow controls.
+const facultyCarousel = document.querySelector('.faculty-carousel');
+if (facultyCarousel) {
+  const viewport = facultyCarousel.querySelector('.faculty-carousel__viewport');
+  const track = facultyCarousel.querySelector('.faculty-grid');
+  const previous = facultyCarousel.querySelector('.faculty-carousel__previous');
+  const next = facultyCarousel.querySelector('.faculty-carousel__next');
+  const dots = facultyCarousel.querySelector('.faculty-carousel__dots');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let facultyTimer;
+  let pageButtons = [];
+  const cards = () => [...track.querySelectorAll('article')];
+  const stepSize = () => {
+    const card = track.querySelector('article');
+    if (!card) return viewport.clientWidth;
+    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+    return card.getBoundingClientRect().width + gap;
+  };
+  const pageCount = () => Math.max(1, Math.ceil((viewport.scrollWidth - viewport.clientWidth) / stepSize()) + 1);
+  const activePage = () => Math.min(pageCount() - 1, Math.max(0, Math.round(viewport.scrollLeft / stepSize())));
+  const updateDots = () => {
+    const count = pageCount();
+    if (pageButtons.length !== count) {
+      dots.replaceChildren();
+      pageButtons = Array.from({ length: count }, (_, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'faculty-carousel__dot';
+        button.setAttribute('aria-label', `Show faculty group ${index + 1} of ${count}`);
+        button.addEventListener('click', () => {
+          viewport.scrollTo({ left: Math.min(index * stepSize(), viewport.scrollWidth - viewport.clientWidth), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+          startFacultyAuto();
+        });
+        dots.append(button);
+        return button;
+      });
+    }
+    const active = activePage();
+    pageButtons.forEach((button, index) => {
+      button.classList.toggle('is-active', index === active);
+      if (index === active) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+  };
+  const scrollFaculty = direction => {
+    const max = viewport.scrollWidth - viewport.clientWidth;
+    const atStart = viewport.scrollLeft <= 4;
+    const atEnd = viewport.scrollLeft >= max - 4;
+    if (direction < 0 && atStart) viewport.scrollTo({ left: max, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    else if (direction > 0 && atEnd) viewport.scrollTo({ left: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    else viewport.scrollBy({ left: direction * stepSize(), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  };
+  const stopFacultyAuto = () => clearInterval(facultyTimer);
+  const startFacultyAuto = () => {
+    stopFacultyAuto();
+    if (!reducedMotion.matches && !document.hidden) facultyTimer = setInterval(() => scrollFaculty(1), 3300);
+  };
+  previous.addEventListener('click', () => { scrollFaculty(-1); startFacultyAuto(); });
+  next.addEventListener('click', () => { scrollFaculty(1); startFacultyAuto(); });
+  viewport.addEventListener('scroll', () => requestAnimationFrame(updateDots), { passive: true });
+  addEventListener('resize', updateDots, { passive: true });
+  facultyCarousel.addEventListener('mouseenter', stopFacultyAuto);
+  facultyCarousel.addEventListener('mouseleave', startFacultyAuto);
+  facultyCarousel.addEventListener('focusin', stopFacultyAuto);
+  facultyCarousel.addEventListener('focusout', event => { if (!facultyCarousel.contains(event.relatedTarget)) startFacultyAuto(); });
+  document.addEventListener('visibilitychange', startFacultyAuto);
+  updateDots();
+  startFacultyAuto();
+}
 // Arrange individually cropped recruiter logos on a gently rotating 3D globe.
 const industryGlobe = document.querySelector('.industry-globe');
 if (industryGlobe) {
@@ -223,4 +292,18 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     target.style.setProperty('--reveal-delay', `${(index % 3) * 70}ms`);
     revealObserver.observe(target);
   });
+}
+
+// Reveal placement report panels as the section enters view.
+const placementReport = document.querySelector('.placement-layout');
+if (placementReport && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const placementObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in-view');
+        placementObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.18 });
+  placementObserver.observe(placementReport);
 }
